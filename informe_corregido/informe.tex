@@ -1,0 +1,377 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=2.1cm, top=2.0cm, bottom=2.1cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{caption}
+
+% Tipografía limpia sans-serif acorde al diseño del informe del grupo
+\setmainfont{Helvetica Neue}[
+  UprightFont = *,
+  BoldFont = * Bold,
+  ItalicFont = * Italic,
+  BoldItalicFont = * Bold Italic
+]
+\setsansfont{Helvetica Neue}
+\setmonofont{Menlo}[Scale=0.86]
+
+\definecolor{HeaderBg}{HTML}{EEF3F8}
+\definecolor{SubtleGray}{HTML}{4A5568}
+\definecolor{LinkBlue}{HTML}{1D4ED8}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=LinkBlue,
+  urlcolor=LinkBlue,
+  citecolor=LinkBlue,
+  pdftitle={Contagio o interdependencia: correlaciones bursatiles en America Latina, 2005-2025},
+  pdfauthor={Ayala, Chaparro, Contreras, Fisicaro y Hernandez}
+}
+
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\vspace{-0.3em}]
+\titlespacing*{\section}{0pt}{1.1em}{0.45em}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.35em}
+
+\captionsetup{
+  font={small,it},
+  labelfont={small,it},
+  textfont={small,it},
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=4pt
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\renewcommand{\arraystretch}{1.18}
+\setlist[itemize]{leftmargin=1.3em, itemsep=0.25em, topsep=0.2em}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Contagio o interdependencia: correlaciones bursátiles en\\[0.2em]
+  América Latina, 2005--2025\par}
+  \vspace{0.45em}
+  {\small\color{SubtleGray}
+  Programación en Finanzas (FIN443) $\cdot$ Evaluación 2 $\cdot$ Magíster en Finanzas UAI\\
+  Grupo: Ayala, Chaparro, Contreras, Fisicaro y Hernández $\cdot$ 28 de noviembre de 2026\par}
+\end{center}
+\vspace{0.2em}
+
+\section{1. Pregunta}
+
+Línea temática: \textbf{riesgo de mercado} (contagio financiero e interdependencia bursátil latinoamericana).
+
+\textbf{¿El aumento de las correlaciones bursátiles latinoamericanas durante las crisis refleja contagio financiero o interdependencia preexistente?} Como extensión, medimos también cuánto de la correlación en dólares se asocia al canal cambiario.
+
+La pregunta importa para un inversionista que diversifica en la región: si las bolsas solo se mueven más juntas porque las crisis aumentan la volatilidad (interdependencia), la diversificación regional se mantiene en el largo plazo; si existe contagio, el vínculo entre mercados cambia justo cuando más se necesita diversificar. Seguimos la definición de Forbes y Rigobon (2002): hay contagio solo si la correlación aumenta significativamente después de corregir el sesgo que produce el alza de volatilidad durante la crisis. Como la literatura no tiene una única definición ni medida de contagio (Pericoli y Sbracia, 2003), contrastamos el resultado con varios métodos complementarios: correlaciones dinámicas, colas, \textit{spillovers} y carteras.
+
+\section{2. Datos}
+
+Usamos retornos logarítmicos diarios de cinco índices bursátiles: S\&P Merval (Argentina), Ibovespa (Brasil), IPSA (Chile), IPC (México) y S\&P/BVL (Perú), en moneda local y en dólares, junto con los tipos de cambio de cada moneda por dólar. Como controles globales se incluyen el S\&P 500 y el VIX. La muestra va del \textbf{5 de enero de 2005 al 30 de diciembre de 2025} y considera solo los días en que operan todos los mercados: \textbf{4.564 sesiones}, 5 mercados y 10 pares. Ante eventuales feriados locales o datos faltantes en bases replicadas, el código aplica la convención de arrastre de la última observación válida (\textit{Last Observation Carried Forward}, LOCF); en la muestra final la limpieza registra 0 datos imputados, 0 fechas duplicadas y 0 fechas inválidas.
+
+Fuentes: Investing.com (S\&P Merval y tipos de cambio), findic.cl (IPSA), Banco Central de Reserva del Perú (S\&P/BVL, variación diaria reconstruida como índice base 100) y archivos descargados por el grupo (Ibovespa, IPC, S\&P 500 y VIX). Respecto de la inscripción hay dos cambios: la muestra final excluye Colombia, porque el COLCAP existe recién desde 2008, y las series provienen de estas fuentes en lugar de Bloomberg y Yahoo Finance. En Argentina se usa el tipo de cambio oficial. El código lee \texttt{datos/base\_unidas.csv} (huella MD5 \texttt{d56848c6...cf31942}, registrada completa en \texttt{resultados/muestra.csv} y en la bitácora de ejecución) y, si no existe, usa como respaldo \texttt{datos/base\_unidas.xlsx}.
+
+Analizamos \textbf{nueve crisis} (Tabla 1). Siguiendo a Kaminsky, Reinhart y Végh (2003), cada episodio se clasifica según el tipo de \textit{shock}: global y sorpresivo (Lehman, COVID-19), global soberano o monetario (Eurozona, Taper, Fed 2022), externo de emergentes (China/\textit{commodities}) o idiosincrático de un país de la muestra (PASO 2019 y devaluación de 2023 en Argentina, estallido social de 2019 en Chile).
+
+\section{3. Método}
+
+Todo el análisis está en R base y se ejecuta con una sola línea (\texttt{Rscript codigo/main.R}). Los parámetros están centralizados en \texttt{codigo/parametros.R}.
+
+\begin{itemize}
+  \item \textbf{Correlaciones dinámicas.} Estimamos un GARCH(1,1) por mercado y luego un DCC-GARCH en dos etapas (Engle, 2002), además de una correlación móvil de 60 sesiones. Siguiendo a Chiang, Jeon y Li (2007), además regresamos la correlación DCC promedio sobre su propio rezago y variables indicadoras por crisis, junto con una ecuación para la varianza residual $\ln(\hat{u}_t^2)$; como control propio agregamos un indicador de VIX alto (sobre su percentil 90). Usamos errores estándar robustos HAC (Newey-West). Trabajamos con dos capas de datos: retornos en USD ``brutos'' y retornos en USD ``ajustados'', que son los residuos de una regresión móvil de 126 sesiones contra el S\&P 500 y la variación del VIX. Esa regresión usa solo datos anteriores a cada día, así que no mira el futuro. El ajuste separa el comovimiento regional del que viene de los factores globales, siguiendo la idea de Bekaert, Ehrmann, Fratzscher y Mehl (2014) de medir el contagio una vez controlada la exposición a EE.UU. y al VIX.
+
+  \item \textbf{Contagio: test de Forbes y Rigobon.} Para cada crisis y par comparamos 120 sesiones previas con 30 sesiones de crisis. La correlación de crisis se corrige por el aumento de varianza del mercado de origen, $\rho^* = \rho_c / \sqrt{1 + \delta(1 - \rho_c^2)}$, con $\delta = \mathrm{Var}_c / \mathrm{Var}_{\text{pre}} - 1$. Luego se prueba si $\rho^* > \rho_{\text{pre}}$ con la transformación $z$ de Fisher (test unilateral). Cuando el origen del \textit{shock} no está claro, se exige significancia con cualquiera de los dos mercados como fuente, tomando el mayor valor $p$ (criterio conservador). Como son 90 pruebas (9 crisis $\times$ 10 pares), ajustamos los valores $p$ con el método de Holm. Como robustez repetimos el test en USD brutos, con crisis de 60 sesiones y con datos semanales (52 semanas previas y 8 de crisis), y con un \textit{bootstrap} por bloques de 999 réplicas (bloques de 5 sesiones diarias o 2 semanas). Como advierten Corsetti, Pericoli y Sbracia (2005), la corrección de Forbes y Rigobon supone que el país de origen no tiene ruido propio, lo que puede ocultar contagio. Por eso aplicamos también su test (CPS), que estima para cada mercado la razón $\lambda$ entre varianza idiosincrática y sistemática (con S\&P 500 y VIX como factores globales exógenos) y compara la correlación de crisis con el umbral teórico $\phi$ que la incorpora; usa la misma transformación $z$ de Fisher y la misma corrección de Holm.
+
+  \item \textbf{Modelo multifactorial.} Siguiendo a Bekaert, Ehrmann, Fratzscher y Mehl (2014), regresamos el retorno de cada mercado sobre tres factores ortogonalizados (S\&P 500, variación de VIX ortogonalizada y un factor regional que excluye al propio país) y sus interacciones con las crisis (60 sesiones cada una, agrupadas). Un test de Wald conjunto con matriz HAC prueba si las betas cambian en crisis, y una descomposición de varianza separa la parte de interdependencia (betas normales) de la de contagio (cambio de betas). Siguiendo a Bekaert, Harvey, Kiguel y Wang (2016), también regresamos la dispersión transversal diaria de los retornos ($CS_t$) sobre las crisis controlando por su rezago, $|r_{\text{S\&P 500}}|$ y el nivel del VIX.
+
+  \item \textbf{Canal cambiario.} Como $r_{\text{USD}} = r_{\text{local}} + s$, donde $s$ es la apreciación de la moneda, la correlación en USD de cada par se descompone exactamente en un aporte de las bolsas locales, uno de los tipos de cambio y uno cruzado. La descomposición es contable y no causal. La idea de separar el comovimiento de acciones y monedas viene de Bekaert, Harvey, Kiguel y Wang (2016). Medimos en dólares porque las crisis se transmiten a través de las carteras de inversionistas internacionales (Boyer, Kumagai y Yuan, 2006), que miran sus retornos en esa moneda.
+
+  \item \textbf{Colas.} Calculamos correlaciones de excedencia (Longin y Solnik, 2001) en umbrales de 0,5, 1 y 1,5 desviaciones estándar y las comparamos con una normal bivariada simulada (200.000 sorteos). También calculamos coexcedencias (Bae, Karolyi y Stulz, 2003): el porcentaje de días en que dos o más mercados caen a su 5\% peor, dentro y fuera de las crisis.
+
+  \item \textbf{Spillovers.} Calculamos el índice de Diebold y Yilmaz (2012) a partir de un VAR(2) con descomposición de varianza generalizada a 10 días (invariante al orden de los mercados), para la muestra completa y en ventanas móviles de 250 sesiones que se recalculan cada 21 sesiones.
+
+  \item \textbf{Carteras fuera de muestra.} Comparamos seis carteras de mínima varianza sin ventas cortas contra la equiponderada $1/N$ (DeMiguel, Garlappi y Uppal, 2009). Las carteras se rebalancean mensualmente, con un costo de 10 pb sobre la rotación. Las primeras 500 sesiones se usan para estimar y las covarianzas móviles usan 252 sesiones. Una de las carteras usa la covarianza de un modelo de factores global y regional (Bekaert, Hodrick y Zhang, 2009), y además calculamos una cota con cobertura cambiaria teórica (Ang y Bekaert, 2002). Como en DeMiguel et al. (2009), la diferencia de Sharpe con $1/N$ se prueba con el test de Jobson-Korkie con la corrección de Memmel y se reporta el retorno equivalente cierto (CEQ).
+\end{itemize}
+
+\section{4. Resultados}
+
+\subsection{4.1 Las correlaciones suben en las crisis globales}
+
+La correlación DCC media entre pares en USD brutos es \textbf{0,48} en toda la muestra y es muy persistente ($a = 0{,}023$; $b = 0{,}967$). La Figura 1 muestra alzas marcadas en Lehman, Eurozona y COVID-19. Medido con el DCC, el aumento medio respecto de las 120 sesiones previas es de \textbf{+0,21 en Lehman, +0,18 en Eurozona y +0,26 en COVID-19} (Tabla 1). En los episodios idiosincráticos el cambio es pequeño o negativo: +0,01 en las PASO, $-$0,07 en el estallido social y $-$0,15 en la devaluación argentina. Cuando se quita el efecto del S\&P 500 y el VIX (panel B), el nivel de la correlación baja, lo que indica que buena parte del comovimiento regional viene de factores globales. En las regresiones de Chiang, Jeon y Li (2007), la correlación es muy persistente y sube significativamente con el VIX alto (coeficiente 0,0045, $p < 0{,}001$ en USD bruto; 0,0013, $p = 0{,}012$ ajustado), pero \textbf{ninguna de las nueve crisis tiene un efecto significativo} sobre el nivel de la correlación promedio una vez controlado el VIX (0 de 9 con $p_{\text{HAC}} < 0{,}05$ en ambas capas).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{resultados/correlacion_regional.png}
+  \caption{Correlación media entre pares: DCC-GARCH y móvil de 60 sesiones. Panel A: USD bruto; panel B: USD ajustado por S\&P 500 y VIX. Las líneas punteadas marcan las crisis. Fuente: \texttt{resultados/correlacion\_regional.png}.}
+\end{figure}
+
+\subsection{4.2 Contagio: Forbes-Rigobon no lo detecta; Corsetti-Pericoli-Sbracia sí, en Lehman}
+
+Antes de la corrección, la correlación ajustada sube en promedio +0,39 en Lehman y +0,34 en Eurozona. Al corregir por el aumento de volatilidad, el cambio medio cae a $-$0,07 y +0,10, respectivamente. \textbf{Con el test de Forbes-Rigobon, ninguno de los 90 pares-crisis muestra contagio después del ajuste de Holm}, y lo mismo ocurre en todas las especificaciones de robustez (USD bruto, crisis de 60 sesiones y datos semanales). Sin ajuste, solo 2 de 90 pruebas tienen $p < 0{,}05$ (Argentina--Perú en Eurozona, $p = 0{,}009$; Brasil--México en las PASO, $p = 0{,}003$), aproximadamente lo que se esperaría por azar. El \textit{bootstrap} marca más pares bajo 5\% (6 en el escenario principal y 10 en el semanal), pero ninguno es robusto al test analítico con corrección múltiple; al cambiar la semilla, sus valores $p$ varían como máximo en 0,057.
+
+El test de Corsetti, Pericoli y Sbracia (2005) cambia el resultado para Lehman: el exceso medio de la correlación de crisis sobre su umbral es +0,33, los 10 pares son significativos con Holm dentro de la crisis y \textbf{3 sobreviven al ajuste sobre las 90 pruebas} (Argentina--Brasil, Brasil--México y Chile--Perú). Fuera de Lehman solo aparece Chile--Perú en el Taper. En total, 22 de 90 pruebas CPS tienen $p < 0{,}05$ sin ajuste y 4 con Holm (Tabla 1). Es decir, la conclusión de ``solo interdependencia'' depende del supuesto de Forbes-Rigobon: si se permite ruido idiosincrático en el país de origen, Lehman muestra contagio.
+
+\begin{table}[H]
+  \centering
+  \caption{Cambio de correlación por crisis y tests de contagio de Forbes-Rigobon y Corsetti-Pericoli-Sbracia}
+  \scriptsize
+  \setlength{\tabcolsep}{4.2pt}
+  \begin{tabular}{@{}llcrrrrrrc@{}}
+    \toprule
+    \textbf{Crisis} & \textbf{Fecha} & \textbf{Tipo de shock} & \textbf{$\Delta$ DCC} & \textbf{$\Delta$ corr.} & \textbf{$\Delta$ corr.} & \textbf{$p$ FR} & \textbf{FR} & \textbf{Exceso} & \textbf{CPS Holm} \\
+    & & & \textbf{USD} & \textbf{bruta} & \textbf{FR} & \textbf{mín.} & \textbf{Holm} & \textbf{CPS} & \textbf{(crisis / esc.)} \\
+    \midrule
+    \rowcolor{HeaderBg}
+    Lehman & 15-09-2008 & Global sorpresa & +0,21 & +0,39 & $-$0,07 & 0,394 & 0 & +0,33 & 10 / 3 \\
+    Eurozona & 05-08-2011 & Global soberano & +0,18 & +0,34 & +0,10 & 0,009 & 0 & +0,05 & 0 / 0 \\
+    \rowcolor{HeaderBg}
+    Taper & 22-05-2013 & Global monetario & $-$0,05 & $-$0,05 & $-$0,16 & 0,262 & 0 & +0,01 & 1 / 1 \\
+    China/commodities & 11-08-2015 & Externo emergente & +0,07 & $-$0,06 & $-$0,18 & 0,433 & 0 & $-$0,08 & 0 / 0 \\
+    \rowcolor{HeaderBg}
+    PASO Argentina & 12-08-2019 & Idiosincrático (ARG) & +0,01 & +0,12 & +0,00 & 0,003 & 0 & +0,15 & 0 / 0 \\
+    Estallido social & 18-10-2019 & Idiosincrático (CHL) & $-$0,07 & +0,07 & +0,00 & 0,068 & 0 & +0,14 & 0 / 0 \\
+    \rowcolor{HeaderBg}
+    COVID-19 & 11-03-2020 & Global sorpresa & +0,26 & +0,13 & $-$0,10 & 0,418 & 0 & $-$0,06 & 0 / 0 \\
+    Fed 2022 & 13-06-2022 & Global monetario & +0,13 & +0,05 & $-$0,07 & 0,265 & 0 & +0,11 & 0 / 0 \\
+    \rowcolor{HeaderBg}
+    Devaluación ARS & 13-12-2023 & Idiosincrático FX & $-$0,15 & $-$0,22 & $-$0,21 & 0,069 & 0 & $-$0,27 & 0 / 0 \\
+    \bottomrule
+  \end{tabular}
+  \caption*{\scriptsize\textit{$\Delta$ DCC USD: cambio medio del DCC en USD brutos (crisis menos 120 sesiones previas). $\Delta$ corr. bruta y $\Delta$ corr. FR: cambio medio de la correlación en USD ajustado antes y después de la corrección FR. $p$ FR mín.: menor valor $p$ analítico de la crisis. FR Holm: pares significativos con ajuste sobre las 90 pruebas. Exceso CPS y CPS Holm: calculados sobre retornos en USD identificando $\lambda$ con los factores globales (S\&P 500 y VIX); pares significativos con Holm dentro de la crisis / sobre las 90 pruebas. Fuente: \texttt{correlaciones\_por\_crisis.csv}, \texttt{resumen\_forbes\_rigobon.csv} y \texttt{resumen\_corsetti\_pericoli\_sbracia.csv}.}}
+\end{table}
+
+\subsection{4.3 Modelo multifactorial: las betas cambian en crisis, pero el contagio explica poco}
+
+En el modelo de Bekaert et al. (2014), el test de Wald rechaza que las betas sean iguales en crisis y fuera de ellas solo para \textbf{Argentina ($p = 0{,}011$)} y \textbf{Brasil ($p = 0{,}0002$)} (Tabla 2). Aun así, en los días de crisis la parte de la varianza que explica el cambio de betas (contagio) es pequeña, entre $-$3,0\% y 18,5\%, frente a 21,0\%--76,8\% de la parte explicada por las exposiciones normales a los factores (interdependencia). En Brasil, además, lo que cambia es que aumenta la exposición al VIX y cae la exposición regional, lo que no apunta a un contagio desde los vecinos. Por último, siguiendo a Bekaert, Harvey, Kiguel y Wang (2016), la dispersión transversal de los retornos ($CS_t$) \textit{aumenta} en las crisis (coeficiente 0,31, $p_{\text{HAC}} = 0{,}002$) incluso controlando por el S\&P 500 y el VIX: en las crisis los mercados latinoamericanos se separan más entre sí, lo que no calza con un contagio generalizado.
+
+\begin{table}[H]
+  \centering
+  \caption{Contagio multifactorial en crisis agrupadas (60 sesiones por crisis)}
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Mercado} & \textbf{$p$ Wald (cambio de betas)} & \textbf{Varianza en crisis: interdependencia (\%)} & \textbf{Varianza en crisis: contagio (\%)} \\
+    \midrule
+    \rowcolor{HeaderBg}
+    Argentina & 0,011 & 21,0 & $-$3,0 \\
+    Brasil & 0,0002 & 67,1 & 4,1 \\
+    \rowcolor{HeaderBg}
+    Chile & 0,174 & 37,5 & 11,9 \\
+    México & 0,103 & 76,8 & $-$1,7 \\
+    \rowcolor{HeaderBg}
+    Perú & 0,070 & 33,9 & 18,5 \\
+    \bottomrule
+  \end{tabular}
+  \caption*{\scriptsize\textit{$p$ Wald: test conjunto de que las tres betas no cambian en crisis. Las columnas de varianza no suman 100\% porque falta la parte idiosincrática. Fuente: \texttt{bekaert\_contagio\_factorial.csv} y \texttt{bekaert\_dispersion\_transversal.csv}.}}
+\end{table}
+
+\subsection{4.4 El canal cambiario explica cerca del 41\% de la correlación en dólares}
+
+En la lógica de Boyer, Kumagai y Yuan (2006) y Bekaert, Harvey, Kiguel y Wang (2016), en promedio el \textbf{41,0\% de la correlación en USD} entre pares viene del tipo de cambio (aporte cambiario más cruzado). Va desde 12,7\% en Argentina--Perú hasta 56,0\% en Brasil--México, y supera el 55\% en los pares entre Brasil, Chile y México. Es decir, una parte importante de lo que un inversionista en dólares ve como comovimiento bursátil es comovimiento de monedas. Por país, el tipo de cambio aporta entre 19\% y 25\% de la varianza del retorno en USD en Argentina, Brasil, Chile y México, pero solo 5,9\% en Perú (Tabla 3). En Brasil y México también pesa mucho el término cruzado (32,6\% y 28,3\%), porque la bolsa y la moneda tienden a caer juntas.
+
+\begin{table}[H]
+  \centering
+  \caption{Descomposición de la varianza del retorno en USD por país (muestra completa)}
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Mercado} & \textbf{\% var. bolsa local} & \textbf{\% var. tipo de cambio} & \textbf{\% var. cruzada} \\
+    \midrule
+    \rowcolor{HeaderBg}
+    Argentina & 73,2 & 23,0 & 3,8 \\
+    Brasil & 47,9 & 19,5 & 32,6 \\
+    \rowcolor{HeaderBg}
+    Chile & 55,7 & 24,9 & 19,4 \\
+    México & 49,8 & 21,9 & 28,3 \\
+    \rowcolor{HeaderBg}
+    Perú & 85,1 & 5,9 & 9,0 \\
+    \bottomrule
+  \end{tabular}
+  \caption*{\scriptsize\textit{Fuente: \texttt{descomposicion\_varianza\_moneda\_pais.csv}. Las tres columnas suman 100\%.}}
+\end{table}
+
+\subsection{4.5 Colas: comovimiento extremo mayor que el normal, pero simétrico}
+
+Las correlaciones en las colas son mucho mayores que las de una normal bivariada con la misma correlación (Figura 2). Con un umbral de 1,5 desviaciones estándar, la correlación media es 0,47 cuando ambos mercados caen y 0,58 cuando ambos suben, frente a 0,17 del \textit{benchmark} normal. A diferencia de Longin y Solnik (2001), la cola negativa \textit{no} es mayor que la positiva en nuestra muestra. Las coexcedencias (Bae, Karolyi y Stulz, 2003) sí muestran que las crisis concentran eventos extremos conjuntos: el \textbf{16,7\%} de los días de crisis tiene dos o más mercados en su 5\% peor, frente a \textbf{4,4\%} fuera de crisis. Además, dado que un mercado está en su cola, la probabilidad de que otro también lo esté sube de 0,32 a 0,49. Como estas cifras no corrigen por volatilidad, son consistentes con mercados expuestos a los mismos \textit{shocks}, que es justamente lo que define la interdependencia.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{resultados/correlaciones_excedencia.png}
+  \caption{Correlación media de excedencia vs. benchmark normal. Fuente: \texttt{resultados/correlaciones\_excedencia.png}.}
+\end{figure}
+
+\subsection{4.6 Spillovers: Brasil y México transmiten, Argentina y Perú reciben}
+
+El índice de \textit{spillover} total de la muestra completa es \textbf{49,4\%}: cerca de la mitad de la varianza de pronóstico de cada bolsa viene de \textit{shocks} de las otras. El índice móvil promedia 50,6\% y llega a su máximo de 70,9\% el 22 de octubre de 2009, después de Lehman (Figura 3). Más que saltos aislados en los días de crisis, el índice muestra ciclos largos, lo que también es más compatible con interdependencia que con contagio. Brasil (+10,1 puntos) y México (+7,1) son transmisores netos, mientras que Argentina ($-$9,9) y Perú ($-$7,3) son receptores netos (Tabla 4). Gamba-Santamaria et al. (2017) calculan índices del mismo tipo para América Latina.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{resultados/spillover_total_movil.png}
+  \caption{Índice de spillover total móvil (Diebold-Yilmaz, 250 sesiones). Fuente: \texttt{resultados/spillover\_total\_movil.png}.}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Spillovers direccionales, muestra completa}
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Mercado} & \textbf{Recibe de otros (\%)} & \textbf{Transmite a otros (\%)} & \textbf{Neto (\%)} \\
+    \midrule
+    \rowcolor{HeaderBg}
+    Argentina & 36,7 & 26,7 & $-$9,9 \\
+    Brasil & 56,7 & 66,8 & +10,1 \\
+    \rowcolor{HeaderBg}
+    Chile & 52,1 & 52,1 & 0,0 \\
+    México & 55,3 & 62,4 & +7,1 \\
+    \rowcolor{HeaderBg}
+    Perú & 46,1 & 38,8 & $-$7,3 \\
+    \bottomrule
+  \end{tabular}
+  \caption*{\scriptsize\textit{Fuente: \texttt{spillover\_tabla.csv}. Neto = transmite $-$ recibe.}}
+\end{table}
+
+\subsection{4.7 Implicancia para carteras: la mínima varianza no le gana a 1/N}
+
+Fuera de muestra, todas las carteras de mínima varianza (incluida la basada en el modelo de factores global y regional de Bekaert, Hodrick y Zhang, 2009) tienen menor volatilidad que la $1/N$ (entre 20,2\% y 21,3\% anual, frente a 24,0\%), pero ninguna obtiene un Sharpe significativamente distinto: el menor valor $p$ es 0,553 (Tabla 5). La mejor es la histórica móvil (Sharpe 0,376 frente a 0,357), y la DCC tiene la mayor caída máxima ($-$71,4\%) y una rotación de 320\% anual. Con el equivalente cierto (CEQ) de un inversionista con aversión al riesgo $\gamma = 5$, que usan DeMiguel et al. (2009), todas las carteras en USD sin cobertura quedan negativas, pero la $1/N$ es la peor ($-$5,87\%) y la histórica móvil la mejor ($-$2,59\%). En retorno ajustado por riesgo, el resultado confirma para la región el de DeMiguel et al. (2009). Siguiendo a Ang y Bekaert (2002), si se eliminara teóricamente el riesgo cambiario, la volatilidad de la cartera de mínima varianza móvil bajaría de 20,2\% a 14,8\% y su CEQ ($\gamma = 5$) pasaría a +1,19\%. Este cálculo es una cota sin costos de cobertura, pero vuelve a mostrar el peso del canal cambiario.
+
+\begin{table}[H]
+  \centering
+  \caption{Carteras fuera de muestra, netas de costos (USD)}
+  \scriptsize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    \textbf{Estrategia} & \textbf{CAGR} & \textbf{Vol.} & \textbf{Sharpe*} & \textbf{$p$ (JK-Memmel} & \textbf{Caída} & \textbf{Rotación} & \textbf{CEQ} \\
+    & \textbf{neto (\%)} & \textbf{anual (\%)} & & \textbf{vs 1/N)} & \textbf{máx. (\%)} & \textbf{anual (\%)} & \textbf{$\gamma=5$ (\%)} \\
+    \midrule
+    \rowcolor{HeaderBg}
+    Mín. varianza estática & 5,56 & 21,25 & 0,361 & 0,969 & $-$60,6 & 24 & $-$3,62 \\
+    Mín. varianza DCC & 4,91 & 20,52 & 0,337 & 0,864 & $-$71,4 & 320 & $-$3,62 \\
+    \rowcolor{HeaderBg}
+    Mín. varianza histórica móvil & 5,70 & 20,17 & 0,376 & 0,878 & $-$63,1 & 77 & $-$2,59 \\
+    Mín. varianza restringida ($\ge 1/2N$) & 5,44 & 21,16 & 0,356 & 0,994 & $-$62,2 & 55 & $-$3,66 \\
+    \rowcolor{HeaderBg}
+    Factor global + regional & 4,38 & 20,21 & 0,313 & 0,736 & $-$66,6 & 76 & $-$3,89 \\
+    \rowcolor{HeaderBg}
+    Pesos de moneda local & 3,90 & 20,44 & 0,289 & 0,553 & $-$56,9 & 63 & $-$4,53 \\
+    Equiponderada (1/N) & 5,84 & 24,04 & 0,357 & --- & $-$62,7 & 31 & $-$5,87 \\
+    \bottomrule
+  \end{tabular}
+  \caption*{\scriptsize\textit{*Sharpe calculado como retorno medio anualizado dividido por la volatilidad anualizada, sin restar tasa libre de riesgo. $p$: test de Jobson-Korkie con corrección de Memmel contra la $1/N$. CEQ: retorno anual menos $\frac{1}{2}\gamma\cdot\text{varianza anual}$, con $\gamma = 5$. Fuente: \texttt{carteras\_metricas.csv} y \texttt{carteras\_cobertura\_cambiaria.csv}.}}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{resultados/carteras_fuera_de_muestra.png}
+  \caption{Valor de 1 USD invertido en cada cartera, neto de costos (escala log). Fuente: \texttt{resultados/carteras\_fuera\_de\_muestra.png}.}
+\end{figure}
+
+\section{5. Aporte propio}
+
+Respecto de Forbes y Rigobon (2002), el aporte comprometido en la inscripción tiene tres partes:
+
+\begin{itemize}
+  \item \textbf{Contagio regional descontando factores globales.} El test se aplica a retornos ajustados por el S\&P 500 y el VIX, con una regresión móvil que no usa datos futuros. Al descontar los factores globales, el nivel de la correlación regional baja (Figura 1, panel B). Con Forbes-Rigobon ningún par-crisis muestra contagio; con el test de Corsetti et al. (2005), que relaja su supuesto, aparece contagio solo en Lehman (3 pares tras Holm global) y en un par del Taper (sección 4.2). El modelo multifactorial muestra que, incluso donde las betas cambian, el contagio explica una parte pequeña de la varianza en crisis (sección 4.3).
+  \item \textbf{Efecto sobre la diversificación de carteras.} Comparamos carteras de mínima varianza con covarianzas estáticas y dinámicas (DCC) contra la $1/N$. Reducen la volatilidad (20,2\%--21,3\% frente a 24,0\%), pero ninguna mejora significativamente el Sharpe ($p \ge 0{,}553$). La versión dinámica no supera a la estática (Sharpe 0,337 frente a 0,361) y rota 320\% al año (sección 4.7).
+  \item \textbf{Diferencias entre países.} Brasil (+10,1) y México (+7,1) son transmisores netos de \textit{shocks}, mientras que Argentina ($-$9,9) y Perú ($-$7,3) son receptores netos (Tabla 4). El peso del tipo de cambio va de 12,7\% de la correlación en Argentina--Perú a 56,0\% en Brasil--México, y Perú es el mercado donde la moneda pesa menos en el riesgo en USD (5,9\%, Tabla 3).
+\end{itemize}
+
+Además de lo inscrito, agregamos la descomposición exacta del canal cambiario (sección 4.4) y tres crisis idiosincráticas de la región (PASO 2019, estallido social de 2019 y devaluación argentina de 2023), clasificadas por tipo de \textit{shock} según Kaminsky et al. (2003).
+
+\section{6. Validación}
+
+Comprobamos que las cifras son correctas de cuatro formas:
+
+\begin{itemize}
+  \item \textbf{Auditoría de datos.} La corrida registra 0 datos imputados por LOCF, 0 fechas duplicadas y 0 fechas inválidas. Además, se recalcula cada retorno desde los precios y se comprueba la identidad $r_{\text{USD}} = r_{\text{local}} + s$, con un error máximo de $3{,}22\cdot 10^{-13}$ (\texttt{auditoria\_*.csv}).
+  \item \textbf{Pruebas por un segundo camino (\texttt{codigo/verificacion.R}).} Son 16 pruebas y las 16 resultan OK. Entre ellas: el DCC vectorizado coincide con la versión día a día (diferencia máxima de $7{,}99\cdot 10^{-15}$); con datos simulados, la corrección FR elimina un alza espuria de correlación (de 0,386 a 0,0001); el test de Fisher rechaza el 5,0\% de las veces bajo la hipótesis nula; los tres aportes del canal cambiario suman exactamente la correlación en USD; la cartera de mínima varianza coincide con la fórmula cerrada; el \textit{spillover} es cercano a 0 (0,36\%) con mercados independientes, y la correlación de excedencia es simétrica bajo normalidad (asimetría 0,013). Las pruebas de limpieza y extensiones comprueban que la ventana semanal excluye la semana parcial del evento, que el test CPS con $\lambda = 0$ coincide exactamente con el umbral de Forbes-Rigobon, que la regresión con errores HAC reproduce exactamente los coeficientes de MCO, que el modelo multifactorial detecta un salto de contagio simulado ($p_{\text{Wald}} = 3{,}56\cdot 10^{-61}$) y que la ingesta reconstruye sin error una base con BOM UTF-8, formato ISO-T, filas desordenadas y huecos tratados con LOCF.
+  \item \textbf{Replicabilidad.} El comando \texttt{Rscript codigo/main.R} se ejecutó completo en 0,38 minutos en Windows 11 generando 261 cifras en \texttt{resultados/numeros\_informe.csv} sin valores faltantes, con semilla (443) y generador aleatorio fijados. Asimismo, la ejecución puntual \texttt{Rscript codigo/defensa.R Lehman} (0,1 segundos) reproduce bit a bit los 10 pares de Lehman en \texttt{resultados/forbes\_rigobon.csv}.
+  \item \textbf{Trazabilidad.} Cada cifra citada en este informe existe en \texttt{resultados/numeros\_informe.csv} con su identificador, valor exacto, etiqueta de bloque, archivo de resultado y línea de código en \texttt{codigo/analisis\_fin443.R}, además de imprimirse en el resumen de consola.
+\end{itemize}
+
+\section{7. Conclusiones}
+
+Las correlaciones entre bolsas latinoamericanas sí suben en las crisis globales (Lehman, Eurozona y COVID-19), pero la mayor parte de ese aumento es interdependencia: con el test de Forbes-Rigobon ningún par-crisis muestra contagio en ninguna especificación, las crisis no tienen un efecto significativo sobre la correlación DCC una vez controlado el VIX, el cambio de betas explica poco de la varianza en crisis y los mercados incluso se separan más entre sí. La excepción es Lehman 2008: si se permite ruido idiosincrático en el país de origen (Corsetti et al., 2005), tres pares muestran contagio robusto a la corrección por pruebas múltiples. Además, alrededor del 41\% de la correlación en dólares se asocia al canal cambiario, así que para un inversionista en USD la diversificación regional depende tanto de las monedas como de las bolsas. En la práctica, las carteras de mínima varianza reducen la volatilidad, pero no superan a la $1/N$ en Sharpe de forma significativa.
+
+El estudio tiene limitaciones. El resultado de contagio depende del test: Forbes-Rigobon puede ocultarlo y el test CPS depende de cómo se estima $\lambda$; en Perú durante Lehman, $\lambda$ llega al tope de 250 que fija el código, por lo que el par Chile--Perú debe leerse con cautela. Además, la elección de fechas y ventanas de crisis es discrecional, aunque los resultados no cambian con crisis de 60 sesiones ni con datos semanales. Por último, la descomposición cambiaria es contable y no causal. Una extensión natural sería incluir Colombia desde 2008.
+
+\section{8. Uso de las referencias en el proyecto}
+
+La Tabla 6 resume para qué usamos cada una de las 16 referencias y en qué sección del informe aparece.
+
+\begin{table}[H]
+  \centering
+  \caption{Referencias, uso y sección}
+  \scriptsize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}Xc@{}}
+    \toprule
+    \textbf{N$^\circ$} & \textbf{Referencia} & \textbf{Uso en el proyecto} & \textbf{Sección} \\
+    \midrule
+    \rowcolor{HeaderBg}
+    1 & Forbes y Rigobon (2002) & Test principal de contagio: corrección de la correlación por volatilidad y $z$ de Fisher. & 1, 3, 4.2, 5, 7 \\
+    2 & Corsetti, Pericoli y Sbracia (2005) & Test CPS: umbral de contagio con ruido idiosincrático ($\lambda$); detecta contagio en Lehman. & 3, 4.2, 5, 7 \\
+    \rowcolor{HeaderBg}
+    3 & Pericoli y Sbracia (2003) & Marco conceptual: no hay una sola definición de contagio, por eso usamos varios métodos. & 1 \\
+    4 & Kaminsky, Reinhart y Végh (2003) & Clasificación de las 9 crisis por tipo de \textit{shock} (global sorpresivo vs. idiosincrático). & 2, 5, Tabla 1 \\
+    \rowcolor{HeaderBg}
+    5 & Engle (2002) & DCC-GARCH en dos etapas para las correlaciones diarias. & 3, 4.1 \\
+    6 & Chiang, Jeon y Li (2007) & Regresiones de la correlación DCC sobre VIX alto y crisis con errores HAC. & 2, 3, 4.1 \\
+    \rowcolor{HeaderBg}
+    7 & Diebold y Yilmaz (2012) & Índice de \textit{spillover} total y direccional (transmisores y receptores netos). & 3, 4.6 \\
+    8 & Gamba-Santamaria et al. (2017) & Referencia de \textit{spillovers} en bolsas latinoamericanas. & 4.6 \\
+    \rowcolor{HeaderBg}
+    9 & Longin y Solnik (2001) & Correlaciones de excedencia en las colas vs. \textit{benchmark} normal. & 3, 4.5 \\
+    10 & Bae, Karolyi y Stulz (2003) & Coexcedencias al 5\% dentro y fuera de las crisis. & 3, 4.5 \\
+    \rowcolor{HeaderBg}
+    11 & Boyer, Kumagai y Yuan (2006) & Justifica medir el comovimiento en USD (inversionista internacional) y estudiar el canal cambiario. & 3, 4.4 \\
+    12 & Ang y Bekaert (2002) & Cota de la cartera con cobertura cambiaria teórica. & 3, 4.7 \\
+    \rowcolor{HeaderBg}
+    13 & Bekaert, Hodrick y Zhang (2009) & Covarianza factorial global + regional para una cartera de mínima varianza. & 3, 4.7 \\
+    \rowcolor{HeaderBg}
+    14 & Bekaert, Ehrmann, Fratzscher y Mehl (2014) & Modelo de 3 factores con cambio de betas en crisis, test de Wald y descomposición de varianza; ajuste por S\&P 500 y VIX. & 3, 4.3 \\
+    \rowcolor{HeaderBg}
+    15 & Bekaert, Harvey, Kiguel y Wang (2016) & Descomposición bolsa--moneda (canal cambiario) y dispersión transversal en crisis. & 3, 4.3, 4.4 \\
+    16 & DeMiguel, Garlappi y Uppal (2009) & \textit{Benchmark} $1/N$, evaluación fuera de muestra, test de Sharpe, CEQ y rotación. & 3, 4.7 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section*{Referencias}
+\begin{small}
+\begin{list}{}{\leftmargin=1.4em \itemindent=-1.4em \itemsep=0.32em \topsep=0.2em}
+  \item Ang, A., \& Bekaert, G. (2002). International asset allocation with regime shifts. \textit{The Review of Financial Studies}, 15(4), 1137--1187. \url{https://doi.org/10.1093/rfs/15.4.1137}
+  \item Bae, K.-H., Karolyi, G. A., \& Stulz, R. M. (2003). A new approach to measuring financial contagion. \textit{The Review of Financial Studies}, 16(3), 717--763. \url{https://doi.org/10.1093/rfs/hhg012}
+  \item Bekaert, G., Ehrmann, M., Fratzscher, M., \& Mehl, A. (2014). The global crisis and equity market contagion. \textit{The Journal of Finance}, 69(6), 2597--2649. \url{https://doi.org/10.1111/jofi.12203}
+  \item Bekaert, G., Harvey, C. R., Kiguel, A., \& Wang, X. (2016). Globalization and asset returns. \textit{Annual Review of Financial Economics}, 8, 221--288. \url{https://doi.org/10.1146/annurev-financial-121415-032905}
+  \item Bekaert, G., Hodrick, R. J., \& Zhang, X. (2009). International stock return comovements. \textit{The Journal of Finance}, 64(6), 2591--2626. \url{https://doi.org/10.1111/j.1540-6261.2009.01512.x}
+  \item Boyer, B. H., Kumagai, T., \& Yuan, K. (2006). How do crises spread? Evidence from accessible and inaccessible stock indices. \textit{The Journal of Finance}, 61(2), 957--1003. \url{https://doi.org/10.1111/j.1540-6261.2006.00860.x}
+  \item Chiang, T. C., Jeon, B. N., \& Li, H. (2007). Dynamic correlation analysis of financial contagion: Evidence from Asian markets. \textit{Journal of International Money and Finance}, 26(7), 1206--1228. \url{https://doi.org/10.1016/j.jimonfin.2007.06.005}
+  \item Corsetti, G., Pericoli, M., \& Sbracia, M. (2005). `Some contagion, some interdependence': More pitfalls in tests of financial contagion. \textit{Journal of International Money and Finance}, 24(8), 1177--1199. \url{https://doi.org/10.1016/j.jimonfin.2005.08.012}
+  \item DeMiguel, V., Garlappi, L., \& Uppal, R. (2009). Optimal versus naive diversification: How inefficient is the 1/N portfolio strategy? \textit{The Review of Financial Studies}, 22(5), 1915--1953. \url{https://doi.org/10.1093/rfs/hhm075}
+  \item Diebold, F. X., \& Yilmaz, K. (2012). Better to give than to receive: Predictive directional measurement of volatility spillovers. \textit{International Journal of Forecasting}, 28(1), 57--66. \url{https://doi.org/10.1016/j.ijforecast.2011.02.006}
+  \item Engle, R. (2002). Dynamic conditional correlation: A simple class of multivariate generalized autoregressive conditional heteroskedasticity models. \textit{Journal of Business \& Economic Statistics}, 20(3), 339--350. \url{https://doi.org/10.1198/073500102288618487}
+  \item Forbes, K. J., \& Rigobon, R. (2002). No contagion, only interdependence: Measuring stock market comovements. \textit{The Journal of Finance}, 57(5), 2223--2261. \url{https://doi.org/10.1111/0022-1082.00494}
+  \item Gamba-Santamaria, S., Gomez-Gonzalez, J. E., Hurtado-Guarin, J. L., \& Melo-Velandia, L. F. (2017). Stock market volatility spillovers: Evidence for Latin America. \textit{Finance Research Letters}, 20, 207--216. \url{https://doi.org/10.1016/j.frl.2016.10.001}
+  \item Kaminsky, G. L., Reinhart, C. M., \& Végh, C. A. (2003). The unholy trinity of financial contagion. \textit{Journal of Economic Perspectives}, 17(4), 51--74. \url{https://doi.org/10.1257/089533003772034899}
+  \item Longin, F., \& Solnik, B. (2001). Extreme correlation of international equity markets. \textit{The Journal of Finance}, 56(2), 649--676. \url{https://doi.org/10.1111/0022-1082.00340}
+  \item Pericoli, M., \& Sbracia, M. (2003). A primer on financial contagion. \textit{Journal of Economic Surveys}, 17(4), 571--608. \url{https://doi.org/10.1111/1467-6419.00205}
+\end{list}
+\end{small}
+
+\end{document}
