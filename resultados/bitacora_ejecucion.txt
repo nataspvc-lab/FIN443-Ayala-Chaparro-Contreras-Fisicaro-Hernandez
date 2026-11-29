@@ -1,0 +1,65 @@
+BITACORA DE EJECUCION FIN443
+Base: datos/base_unidas.csv
+md5: d56848c68975d185cb6497f54cf31942
+13:09:38 1/7 Leyendo y auditando la base...
+13:09:38    Muestra: 2005-01-05 a 2025-12-30 | 4564 sesiones | mercados: Argentina, Brasil, Chile, Mexico, Peru
+13:09:38    Limpieza: 0 datos imputados por LOCF, 0 fechas duplicadas, 0 fechas invalidas.
+13:09:38 2/7 Correlaciones moviles y DCC-GARCH (Engle, 2002)...
+13:09:43 3/7 Canal cambiario (descomposicion contable)...
+13:09:43 4/7 Forbes-Rigobon: test analitico + bootstrap de robustez (B = 999)...
+13:09:56 5/7 Colas: Longin-Solnik y coexcedencias de Bae-Karolyi-Stulz...
+13:09:56 6/7 Spillovers de Diebold-Yilmaz...
+13:09:56 7/7 Carteras fuera de muestra...
+13:10:00 Escribiendo tablas y figuras...
+13:10:01 Listo. Tiempo total: 0.38 minutos. Cifras del informe: 261 (numeros_informe.csv).
+
+PARAMETROS:
+archivo_datos = datos/base_unidas.csv
+fecha_inicio = 
+fecha_fin = 
+mercados = 
+ventana_movil = 60
+ventana_factores = 126
+ventana_pre = 120
+ventana_crisis = 30
+ventana_crisis_rob = 60
+semanas_pre = 52
+semanas_crisis = 8
+alfa = 0.05
+replicas_bootstrap = 999
+bloque_diario = 5
+bloque_semanal = 2
+semilla = 443
+semillas_robustez = 1;2
+umbrales_excedencia = 0.5;1;1.5
+cuantil_cola = 0.05
+simulaciones_normal = 200000
+rezagos_var = 2
+horizonte_fevd = 10
+ventana_spillover = 250
+paso_spillover = 21
+ventana_entrenamiento = 500
+ventana_cov_movil = 252
+costo_bps = 10
+carpeta_resultados = resultados
+
+SESION DE R:
+R version 4.3.3 (2024-02-29 ucrt)
+Platform: x86_64-w64-mingw32/x64 (64-bit)
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: America/Santiago
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] compiler_4.3.3 tools_4.3.3   

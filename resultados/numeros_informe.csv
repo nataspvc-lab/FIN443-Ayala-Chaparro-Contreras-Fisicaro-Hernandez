@@ -1,0 +1,262 @@
+"id","descripcion","valor","etiqueta_codigo","archivo_resultado","archivo_codigo","linea"
+"N-muestra-desde","Primera sesion de la muestra","2005-01-05","T0","muestra.csv","analisis_fin443.R",2019
+"N-muestra-hasta","Ultima sesion de la muestra","2025-12-30","T0","muestra.csv","analisis_fin443.R",2019
+"N-muestra-sesiones","Sesiones usadas (con factores)","4564","T0","muestra.csv","analisis_fin443.R",2019
+"N-mercados","Numero de mercados","5","T0","muestra.csv","analisis_fin443.R",2019
+"N-crisis","Crisis analizadas","9","T0","episodios_analizados.csv","analisis_fin443.R",2019
+"N-imputados-locf","Datos imputados por LOCF","0","T0","auditoria_limpieza.csv","analisis_fin443.R",2019
+"N-duplicadas","Fechas duplicadas colapsadas","0","T0","auditoria_limpieza.csv","analisis_fin443.R",2019
+"N-invalidas","Fechas invalidas eliminadas","0","T0","auditoria_limpieza.csv","analisis_fin443.R",2019
+"N-md5-base","Huella MD5 del archivo de entrada","d56848c68975d185cb6497f54cf31942","T0","muestra.csv","analisis_fin443.R",2019
+"N-error-max-precios","Error maximo en identidad r_USD = r_local + s y precios","0.000000000000321520587931445","T0","auditoria_precios.csv","analisis_fin443.R",2019
+"T1-a-DCC-bruto","Parametro a del DCC (USD bruto)","0.0233878720995344","T1","parametros_y_diagnosticos.csv","analisis_fin443.R",2048
+"T1-b-DCC-bruto","Parametro b del DCC (USD bruto)","0.967406994178414","T1","parametros_y_diagnosticos.csv","analisis_fin443.R",2048
+"T1-corr-media-DCC","Correlacion DCC media de la muestra (promedio de pares)","0.475619728799516","T1","correlaciones_USD_bruto.csv","analisis_fin443.R",2048
+"T1-cambioDCC-Lehman","Cambio medio DCC USD bruto, Lehman","0.210931544901785","T1","correlaciones_por_crisis.csv","analisis_fin443.R",2048
+"T1-cambioDCC-Eurozona","Cambio medio DCC USD bruto, Eurozona","0.182735672691438","T1","correlaciones_por_crisis.csv","analisis_fin443.R",2048
+"T1-cambioDCC-Taper","Cambio medio DCC USD bruto, Taper","-0.0463307617185435","T1","correlaciones_por_crisis.csv","analisis_fin443.R",2048
+"T1-cambioDCC-China_Commodities","Cambio medio DCC USD bruto, China_Commodities","0.0673297202429158","T1","correlaciones_por_crisis.csv","analisis_fin443.R",2048
+"T1-cambioDCC-Arg_PASO","Cambio medio DCC USD bruto, Arg_PASO","0.0068254434079099","T1","correlaciones_por_crisis.csv","analisis_fin443.R",2048
+"T1-cambioDCC-Estallido","Cambio medio DCC USD bruto, Estallido","-0.0663935404055944","T1","correlaciones_por_crisis.csv","analisis_fin443.R",2048
+"T1-cambioDCC-COVID","Cambio medio DCC USD bruto, COVID","0.263849443028732","T1","correlaciones_por_crisis.csv","analisis_fin443.R",2048
+"T1-cambioDCC-Fed_2022","Cambio medio DCC USD bruto, Fed_2022","0.133087889863528","T1","correlaciones_por_crisis.csv","analisis_fin443.R",2048
+"T1-cambioDCC-Arg_Devaluacion","Cambio medio DCC USD bruto, Arg_Devaluacion","-0.150137785675777","T1","correlaciones_por_crisis.csv","analisis_fin443.R",2048
+"T1b-VIX-USD_bruto","Coeficiente VIX alto en DCC, USD_bruto","0.00450816507826183","T1b","chiang_dcc_regresiones.csv","analisis_fin443.R",2069
+"T1b-pVIX-USD_bruto","p-valor HAC VIX alto en DCC, USD_bruto","0.00000342397432548985","T1b","chiang_dcc_regresiones.csv","analisis_fin443.R",2069
+"T1b-crisis-sig-USD_bruto","Crisis significativas (HAC p < alfa) en DCC promedio, USD_bruto","0","T1b","chiang_dcc_regresiones.csv","analisis_fin443.R",2069
+"T1b-VIX-USD_ajustado","Coeficiente VIX alto en DCC, USD_ajustado","0.00128924486012289","T1b","chiang_dcc_regresiones.csv","analisis_fin443.R",2069
+"T1b-pVIX-USD_ajustado","p-valor HAC VIX alto en DCC, USD_ajustado","0.0120789635110759","T1b","chiang_dcc_regresiones.csv","analisis_fin443.R",2069
+"T1b-crisis-sig-USD_ajustado","Crisis significativas (HAC p < alfa) en DCC promedio, USD_ajustado","0","T1b","chiang_dcc_regresiones.csv","analisis_fin443.R",2069
+"T2-propFX-Argentina__Brasil","Proporcion canal cambiario + cruzado, muestra completa, Argentina__Brasil","0.358863815492588","T2","descomposicion_correlacion_moneda_pares.csv","analisis_fin443.R",2089
+"T2-propFX-Argentina__Chile","Proporcion canal cambiario + cruzado, muestra completa, Argentina__Chile","0.330035949054778","T2","descomposicion_correlacion_moneda_pares.csv","analisis_fin443.R",2089
+"T2-propFX-Argentina__Mexico","Proporcion canal cambiario + cruzado, muestra completa, Argentina__Mexico","0.368889063525593","T2","descomposicion_correlacion_moneda_pares.csv","analisis_fin443.R",2089
+"T2-propFX-Argentina__Peru","Proporcion canal cambiario + cruzado, muestra completa, Argentina__Peru","0.127335317859891","T2","descomposicion_correlacion_moneda_pares.csv","analisis_fin443.R",2089
+"T2-propFX-Brasil__Chile","Proporcion canal cambiario + cruzado, muestra completa, Brasil__Chile","0.550703742087163","T2","descomposicion_correlacion_moneda_pares.csv","analisis_fin443.R",2089
+"T2-propFX-Brasil__Mexico","Proporcion canal cambiario + cruzado, muestra completa, Brasil__Mexico","0.560281831225335","T2","descomposicion_correlacion_moneda_pares.csv","analisis_fin443.R",2089
+"T2-propFX-Brasil__Peru","Proporcion canal cambiario + cruzado, muestra completa, Brasil__Peru","0.403373673504947","T2","descomposicion_correlacion_moneda_pares.csv","analisis_fin443.R",2089
+"T2-propFX-Chile__Mexico","Proporcion canal cambiario + cruzado, muestra completa, Chile__Mexico","0.553486974518884","T2","descomposicion_correlacion_moneda_pares.csv","analisis_fin443.R",2089
+"T2-propFX-Chile__Peru","Proporcion canal cambiario + cruzado, muestra completa, Chile__Peru","0.434711500819131","T2","descomposicion_correlacion_moneda_pares.csv","analisis_fin443.R",2089
+"T2-propFX-Mexico__Peru","Proporcion canal cambiario + cruzado, muestra completa, Mexico__Peru","0.410453821886117","T2","descomposicion_correlacion_moneda_pares.csv","analisis_fin443.R",2089
+"T2-propFX-promedio","Proporcion media canal cambiario + cruzado (todos los pares)","0.409813568997443","T2","descomposicion_correlacion_moneda_pares.csv","analisis_fin443.R",2089
+"T2-varLocal-Argentina","% varianza bolsa local, Argentina","73.2493150232577","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varFX-Argentina","% varianza tipo de cambio, Argentina","22.9988368904707","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varCruzada-Argentina","% varianza cruzada bolsa-FX, Argentina","3.75184808627162","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varLocal-Brasil","% varianza bolsa local, Brasil","47.8866802412208","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varFX-Brasil","% varianza tipo de cambio, Brasil","19.4755324022601","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varCruzada-Brasil","% varianza cruzada bolsa-FX, Brasil","32.6377873565189","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varLocal-Chile","% varianza bolsa local, Chile","55.7002790911722","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varFX-Chile","% varianza tipo de cambio, Chile","24.9407814701876","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varCruzada-Chile","% varianza cruzada bolsa-FX, Chile","19.3589394386403","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varLocal-Mexico","% varianza bolsa local, Mexico","49.8177252076014","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varFX-Mexico","% varianza tipo de cambio, Mexico","21.909354413434","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varCruzada-Mexico","% varianza cruzada bolsa-FX, Mexico","28.2729203789645","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varLocal-Peru","% varianza bolsa local, Peru","85.0589123640416","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varFX-Peru","% varianza tipo de cambio, Peru","5.90274516308855","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T2-varCruzada-Peru","% varianza cruzada bolsa-FX, Peru","9.03834247287007","T2","descomposicion_varianza_moneda_pais.csv","analisis_fin443.R",2089
+"T3-pruebas-principal","Numero de pruebas en el escenario principal","90","T3","forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sig-Holm-principal","Pares con contagio FR (Holm escenario, 5%), escenario principal","0","T3","forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sig-sinajuste-principal","Pares con p FR < alfa sin ajuste, escenario principal","2","T3","forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigHolm-USD_ajustado_principal","Pares con contagio FR (Holm escenario), USD_ajustado_principal","0","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigBoot-USD_ajustado_principal","Pares con p bootstrap FR < alfa, USD_ajustado_principal","6","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigHolm-USD_bruto","Pares con contagio FR (Holm escenario), USD_bruto","0","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigBoot-USD_bruto","Pares con p bootstrap FR < alfa, USD_bruto","6","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigHolm-USD_ajustado_crisis_larga","Pares con contagio FR (Holm escenario), USD_ajustado_crisis_larga","0","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigBoot-USD_ajustado_crisis_larga","Pares con p bootstrap FR < alfa, USD_ajustado_crisis_larga","4","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigHolm-USD_ajustado_semanal","Pares con contagio FR (Holm escenario), USD_ajustado_semanal","0","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigBoot-USD_ajustado_semanal","Pares con p bootstrap FR < alfa, USD_ajustado_semanal","10","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioBruto-Lehman","Cambio medio de correlacion antes de FR, Lehman","0.392304211645476","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioFR-Lehman","Cambio medio de correlacion corregida FR, Lehman","-0.0708599006493066","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-pmin-Lehman","p FR minimo (analitico), Lehman","0.393887642039374","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigHolmCrisis-Lehman","Pares FR significativos (Holm dentro de la crisis), Lehman","0","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioBruto-Eurozona","Cambio medio de correlacion antes de FR, Eurozona","0.337646302466067","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioFR-Eurozona","Cambio medio de correlacion corregida FR, Eurozona","0.0976756124455727","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-pmin-Eurozona","p FR minimo (analitico), Eurozona","0.00924818776996609","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigHolmCrisis-Eurozona","Pares FR significativos (Holm dentro de la crisis), Eurozona","0","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioBruto-Taper","Cambio medio de correlacion antes de FR, Taper","-0.0505337065891259","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioFR-Taper","Cambio medio de correlacion corregida FR, Taper","-0.16296250819664","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-pmin-Taper","p FR minimo (analitico), Taper","0.261723707360593","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigHolmCrisis-Taper","Pares FR significativos (Holm dentro de la crisis), Taper","0","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioBruto-China_Commodities","Cambio medio de correlacion antes de FR, China_Commodities","-0.0638557716939362","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioFR-China_Commodities","Cambio medio de correlacion corregida FR, China_Commodities","-0.177588623550819","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-pmin-China_Commodities","p FR minimo (analitico), China_Commodities","0.432742306034619","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigHolmCrisis-China_Commodities","Pares FR significativos (Holm dentro de la crisis), China_Commodities","0","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioBruto-Arg_PASO","Cambio medio de correlacion antes de FR, Arg_PASO","0.116387358900379","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioFR-Arg_PASO","Cambio medio de correlacion corregida FR, Arg_PASO","0.00363250658394106","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-pmin-Arg_PASO","p FR minimo (analitico), Arg_PASO","0.00254461265965891","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigHolmCrisis-Arg_PASO","Pares FR significativos (Holm dentro de la crisis), Arg_PASO","1","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioBruto-Estallido","Cambio medio de correlacion antes de FR, Estallido","0.0709276829604838","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioFR-Estallido","Cambio medio de correlacion corregida FR, Estallido","0.000194211321242053","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-pmin-Estallido","p FR minimo (analitico), Estallido","0.0684034635147611","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigHolmCrisis-Estallido","Pares FR significativos (Holm dentro de la crisis), Estallido","0","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioBruto-COVID","Cambio medio de correlacion antes de FR, COVID","0.130331418459003","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioFR-COVID","Cambio medio de correlacion corregida FR, COVID","-0.101494978988092","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-pmin-COVID","p FR minimo (analitico), COVID","0.417675724185148","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigHolmCrisis-COVID","Pares FR significativos (Holm dentro de la crisis), COVID","0","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioBruto-Fed_2022","Cambio medio de correlacion antes de FR, Fed_2022","0.0486613839438289","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioFR-Fed_2022","Cambio medio de correlacion corregida FR, Fed_2022","-0.0662626015550896","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-pmin-Fed_2022","p FR minimo (analitico), Fed_2022","0.265341546908631","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigHolmCrisis-Fed_2022","Pares FR significativos (Holm dentro de la crisis), Fed_2022","0","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioBruto-Arg_Devaluacion","Cambio medio de correlacion antes de FR, Arg_Devaluacion","-0.224750603125073","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-cambioFR-Arg_Devaluacion","Cambio medio de correlacion corregida FR, Arg_Devaluacion","-0.207371021837518","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-pmin-Arg_Devaluacion","p FR minimo (analitico), Arg_Devaluacion","0.0692520987144312","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-sigHolmCrisis-Arg_Devaluacion","Pares FR significativos (Holm dentro de la crisis), Arg_Devaluacion","0","T3","resumen_forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-pFR-Eurozona-Argentina__Peru","p FR analitico sin ajuste, Eurozona Argentina Peru","0.00924818776996609","T3","forbes_rigobon.csv","analisis_fin443.R",2112
+"T3-pFR-Arg_PASO-Brasil__Mexico","p FR analitico sin ajuste, Arg_PASO Brasil Mexico","0.00254461265965891","T3","forbes_rigobon.csv","analisis_fin443.R",2112
+"T3b-maxdif-semillas","Maxima diferencia del p bootstrap entre semillas","0.0570000000000001","T3b","estabilidad_semillas_bootstrap.csv","analisis_fin443.R",2161
+"T3c-pruebas","Numero de pruebas CPS (2005)","90","T3c","corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sig-sinajuste","Pares con p CPS < alfa sin ajuste","22","T3c","corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sig-Holm","Pares con contagio CPS (Holm escenario)","4","T3c","corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-excesoCPS-Lehman","Exceso medio sobre umbral CPS, Lehman","0.325560498917533","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmCrisis-Lehman","Pares CPS significativos (Holm crisis), Lehman","10","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmEsc-Lehman","Pares CPS significativos (Holm escenario), Lehman","3","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-excesoCPS-Eurozona","Exceso medio sobre umbral CPS, Eurozona","0.0541394925281973","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmCrisis-Eurozona","Pares CPS significativos (Holm crisis), Eurozona","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmEsc-Eurozona","Pares CPS significativos (Holm escenario), Eurozona","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-excesoCPS-Taper","Exceso medio sobre umbral CPS, Taper","0.00985896181722595","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmCrisis-Taper","Pares CPS significativos (Holm crisis), Taper","1","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmEsc-Taper","Pares CPS significativos (Holm escenario), Taper","1","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-excesoCPS-China_Commodities","Exceso medio sobre umbral CPS, China_Commodities","-0.08471021999978","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmCrisis-China_Commodities","Pares CPS significativos (Holm crisis), China_Commodities","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmEsc-China_Commodities","Pares CPS significativos (Holm escenario), China_Commodities","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-excesoCPS-Arg_PASO","Exceso medio sobre umbral CPS, Arg_PASO","0.154301896991438","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmCrisis-Arg_PASO","Pares CPS significativos (Holm crisis), Arg_PASO","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmEsc-Arg_PASO","Pares CPS significativos (Holm escenario), Arg_PASO","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-excesoCPS-Estallido","Exceso medio sobre umbral CPS, Estallido","0.135568208813215","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmCrisis-Estallido","Pares CPS significativos (Holm crisis), Estallido","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmEsc-Estallido","Pares CPS significativos (Holm escenario), Estallido","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-excesoCPS-COVID","Exceso medio sobre umbral CPS, COVID","-0.0590722266897952","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmCrisis-COVID","Pares CPS significativos (Holm crisis), COVID","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmEsc-COVID","Pares CPS significativos (Holm escenario), COVID","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-excesoCPS-Fed_2022","Exceso medio sobre umbral CPS, Fed_2022","0.114169568993556","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmCrisis-Fed_2022","Pares CPS significativos (Holm crisis), Fed_2022","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmEsc-Fed_2022","Pares CPS significativos (Holm escenario), Fed_2022","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-excesoCPS-Arg_Devaluacion","Exceso medio sobre umbral CPS, Arg_Devaluacion","-0.274966198346034","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmCrisis-Arg_Devaluacion","Pares CPS significativos (Holm crisis), Arg_Devaluacion","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-sigHolmEsc-Arg_Devaluacion","Pares CPS significativos (Holm escenario), Arg_Devaluacion","0","T3c","resumen_corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-pCPS-Lehman-Argentina__Brasil","p CPS significativo (Holm escenario), Lehman Argentina Brasil","0.0305297391537922","T3c","corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-pCPS-Lehman-Brasil__Mexico","p CPS significativo (Holm escenario), Lehman Brasil Mexico","0.00054442067830049","T3c","corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-pCPS-Lehman-Chile__Peru","p CPS significativo (Holm escenario), Lehman Chile Peru","0.0000495951479403443","T3c","corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3c-pCPS-Taper-Chile__Peru","p CPS significativo (Holm escenario), Taper Chile Peru","0.00684471751087365","T3c","corsetti_pericoli_sbracia.csv","analisis_fin443.R",2179
+"T3d-Wald-sig-agrupadas","Mercados con rechazo conjunto Wald (Crisis_Agrupadas)","2","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-pWald-Argentina","p-valor Wald contagio multifactorial, Argentina","0.0111021057129793","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-VR-interdep-Argentina","% varianza explicada por interdependencia, Argentina","20.97991864885","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-VR-contagio-Argentina","% varianza explicada por betas de contagio, Argentina","-3.00613683621792","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-pWald-Brasil","p-valor Wald contagio multifactorial, Brasil","0.000193487350615052","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-VR-interdep-Brasil","% varianza explicada por interdependencia, Brasil","67.0570717977251","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-VR-contagio-Brasil","% varianza explicada por betas de contagio, Brasil","4.05735040922373","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-pWald-Chile","p-valor Wald contagio multifactorial, Chile","0.173686446865137","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-VR-interdep-Chile","% varianza explicada por interdependencia, Chile","37.4589496911267","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-VR-contagio-Chile","% varianza explicada por betas de contagio, Chile","11.930143237208","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-pWald-Mexico","p-valor Wald contagio multifactorial, Mexico","0.103373789063405","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-VR-interdep-Mexico","% varianza explicada por interdependencia, Mexico","76.8286166940228","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-VR-contagio-Mexico","% varianza explicada por betas de contagio, Mexico","-1.69011228604846","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-pWald-Peru","p-valor Wald contagio multifactorial, Peru","0.0701310542493504","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-VR-interdep-Peru","% varianza explicada por interdependencia, Peru","33.9015565657659","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-VR-contagio-Peru","% varianza explicada por betas de contagio, Peru","18.5022370626596","T3d","bekaert_contagio_factorial.csv","analisis_fin443.R",2205
+"T3d-CS-coef-crisis","Efecto Crisis_Agrupadas en dispersion transversal CS_t","0.312262521677681","T3d","bekaert_dispersion_transversal.csv","analisis_fin443.R",2205
+"T3d-CS-p-crisis","p-valor HAC Crisis_Agrupadas en CS_t","0.00186396934810655","T3d","bekaert_dispersion_transversal.csv","analisis_fin443.R",2205
+"T4-neg-0.5","Correlacion media cola negativa, umbral 0.5 sd","0.447882119579067","T4","correlaciones_excedencia.csv","analisis_fin443.R",2230
+"T4-pos-0.5","Correlacion media cola positiva, umbral 0.5 sd","0.452039474482664","T4","correlaciones_excedencia.csv","analisis_fin443.R",2230
+"T4-normal-0.5","Correlacion media benchmark normal, umbral 0.5 sd","0.223369792547196","T4","correlaciones_excedencia.csv","analisis_fin443.R",2230
+"T4-neg-1","Correlacion media cola negativa, umbral 1 sd","0.397533200788454","T4","correlaciones_excedencia.csv","analisis_fin443.R",2230
+"T4-pos-1","Correlacion media cola positiva, umbral 1 sd","0.515504590908078","T4","correlaciones_excedencia.csv","analisis_fin443.R",2230
+"T4-normal-1","Correlacion media benchmark normal, umbral 1 sd","0.187343127220723","T4","correlaciones_excedencia.csv","analisis_fin443.R",2230
+"T4-neg-1.5","Correlacion media cola negativa, umbral 1.5 sd","0.473859340472967","T4","correlaciones_excedencia.csv","analisis_fin443.R",2230
+"T4-pos-1.5","Correlacion media cola positiva, umbral 1.5 sd","0.576796485709006","T4","correlaciones_excedencia.csv","analisis_fin443.R",2230
+"T4-normal-1.5","Correlacion media benchmark normal, umbral 1.5 sd","0.170686242791122","T4","correlaciones_excedencia.csv","analisis_fin443.R",2230
+"T4-coex-Negativa-Completa","% de dias con 2+ mercados en la cola Negativa - Completa","5.12708150744961","T4","coexcedencias_resumen.csv","analisis_fin443.R",2230
+"T4-coex-probcond-Negativa-Completa","Probabilidad condicional 2+ dado 1+ en cola Negativa - Completa","0.341107871720117","T4","coexcedencias_resumen.csv","analisis_fin443.R",2230
+"T4-coex-Negativa-Crisis","% de dias con 2+ mercados en la cola Negativa - Crisis","16.6666666666667","T4","coexcedencias_resumen.csv","analisis_fin443.R",2230
+"T4-coex-probcond-Negativa-Crisis","Probabilidad condicional 2+ dado 1+ en cola Negativa - Crisis","0.489130434782609","T4","coexcedencias_resumen.csv","analisis_fin443.R",2230
+"T4-coex-Negativa-Fuera_de_crisis","% de dias con 2+ mercados en la cola Negativa - Fuera_de_crisis","4.4014904517932","T4","coexcedencias_resumen.csv","analisis_fin443.R",2230
+"T4-coex-probcond-Negativa-Fuera_de_crisis","Probabilidad condicional 2+ dado 1+ en cola Negativa - Fuera_de_crisis","0.318181818181818","T4","coexcedencias_resumen.csv","analisis_fin443.R",2230
+"T4-coex-Positiva-Completa","% de dias con 2+ mercados en la cola Positiva - Completa","5.1489921121823","T4","coexcedencias_resumen.csv","analisis_fin443.R",2230
+"T4-coex-probcond-Positiva-Completa","Probabilidad condicional 2+ dado 1+ en cola Positiva - Completa","0.31929347826087","T4","coexcedencias_resumen.csv","analisis_fin443.R",2230
+"T4-coex-Positiva-Crisis","% de dias con 2+ mercados en la cola Positiva - Crisis","11.8518518518519","T4","coexcedencias_resumen.csv","analisis_fin443.R",2230
+"T4-coex-probcond-Positiva-Crisis","Probabilidad condicional 2+ dado 1+ en cola Positiva - Crisis","0.470588235294118","T4","coexcedencias_resumen.csv","analisis_fin443.R",2230
+"T4-coex-Positiva-Fuera_de_crisis","% de dias con 2+ mercados en la cola Positiva - Fuera_de_crisis","4.72752678155566","T4","coexcedencias_resumen.csv","analisis_fin443.R",2230
+"T4-coex-probcond-Positiva-Fuera_de_crisis","Probabilidad condicional 2+ dado 1+ en cola Positiva - Fuera_de_crisis","0.303892215568862","T4","coexcedencias_resumen.csv","analisis_fin443.R",2230
+"T5-spill-total","Indice de spillover total, muestra completa (%)","49.3625503131867","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-desde-Argentina","Spillover recibido desde otros (%), Argentina","36.6847413828885","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-hacia-Argentina","Spillover transmitido hacia otros (%), Argentina","26.7419925907955","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-neto-Argentina","Spillover neto (%), Argentina","-9.94274879209301","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-desde-Brasil","Spillover recibido desde otros (%), Brasil","56.6504744909596","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-hacia-Brasil","Spillover transmitido hacia otros (%), Brasil","66.7627634686779","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-neto-Brasil","Spillover neto (%), Brasil","10.1122889777184","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-desde-Chile","Spillover recibido desde otros (%), Chile","52.1124751831124","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-hacia-Chile","Spillover transmitido hacia otros (%), Chile","52.0880854736447","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-neto-Chile","Spillover neto (%), Chile","-0.0243897094677195","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-desde-Mexico","Spillover recibido desde otros (%), Mexico","55.2704225902133","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-hacia-Mexico","Spillover transmitido hacia otros (%), Mexico","62.4067785379992","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-neto-Mexico","Spillover neto (%), Mexico","7.13635594778587","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-desde-Peru","Spillover recibido desde otros (%), Peru","46.0946379187597","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-hacia-Peru","Spillover transmitido hacia otros (%), Peru","38.8131314948163","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-neto-Peru","Spillover neto (%), Peru","-7.28150642394347","T5","spillover_tabla.csv","analisis_fin443.R",2253
+"T5-spill-movil-media","Spillover total movil, promedio (%)","50.6024356074178","T5","spillover_movil.csv","analisis_fin443.R",2253
+"T5-spill-movil-max","Spillover total movil, maximo (%)","70.8729555853774","T5","spillover_movil.csv","analisis_fin443.R",2253
+"T5-spill-movil-fechamax","Fecha del maximo spillover movil","2009-10-22","T5","spillover_movil.csv","analisis_fin443.R",2253
+"T6-Estatica-CAGR_neto_pct","CAGR_neto_pct - Estatica","5.5600849868181","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Estatica-vol_anual_pct","vol_anual_pct - Estatica","21.2515342120659","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Estatica-Sharpe_anual","Sharpe_anual - Estatica","0.36094229834553","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Estatica-p_JobsonKorkie_vs_1N","p_JobsonKorkie_vs_1N - Estatica","0.969460023081068","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Estatica-max_drawdown_pct","max_drawdown_pct - Estatica","-60.6358907129873","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Estatica-rotacion_anual_pct","rotacion_anual_pct - Estatica","23.7338716624055","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Estatica-CEQ_anual_gamma5_pct","CEQ_anual_gamma5_pct - Estatica","-3.62011505729348","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-DCC-CAGR_neto_pct","CAGR_neto_pct - DCC","4.91091104378187","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-DCC-vol_anual_pct","vol_anual_pct - DCC","20.5186144555301","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-DCC-Sharpe_anual","Sharpe_anual - DCC","0.336767823084482","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-DCC-p_JobsonKorkie_vs_1N","p_JobsonKorkie_vs_1N - DCC","0.864333284723497","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-DCC-max_drawdown_pct","max_drawdown_pct - DCC","-71.3750780635511","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-DCC-rotacion_anual_pct","rotacion_anual_pct - DCC","320.362178307929","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-DCC-CEQ_anual_gamma5_pct","CEQ_anual_gamma5_pct - DCC","-3.61532935646858","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Historica_movil-CAGR_neto_pct","CAGR_neto_pct - Historica_movil","5.69774090538264","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Historica_movil-vol_anual_pct","vol_anual_pct - Historica_movil","20.1713878716404","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Historica_movil-Sharpe_anual","Sharpe_anual - Historica_movil","0.375755774303651","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Historica_movil-p_JobsonKorkie_vs_1N","p_JobsonKorkie_vs_1N - Historica_movil","0.878232169871712","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Historica_movil-max_drawdown_pct","max_drawdown_pct - Historica_movil","-63.1366880908282","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Historica_movil-rotacion_anual_pct","rotacion_anual_pct - Historica_movil","77.3655330215713","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Historica_movil-CEQ_anual_gamma5_pct","CEQ_anual_gamma5_pct - Historica_movil","-2.5926067482165","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_Restringida_1_2N-CAGR_neto_pct","CAGR_neto_pct - MinVar_Restringida_1_2N","5.43675780591946","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_Restringida_1_2N-vol_anual_pct","vol_anual_pct - MinVar_Restringida_1_2N","21.159691945701","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_Restringida_1_2N-Sharpe_anual","Sharpe_anual - MinVar_Restringida_1_2N","0.356165029066224","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_Restringida_1_2N-p_JobsonKorkie_vs_1N","p_JobsonKorkie_vs_1N - MinVar_Restringida_1_2N","0.993963853435984","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_Restringida_1_2N-max_drawdown_pct","max_drawdown_pct - MinVar_Restringida_1_2N","-62.2427175456746","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_Restringida_1_2N-rotacion_anual_pct","rotacion_anual_pct - MinVar_Restringida_1_2N","55.3305216930342","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_Restringida_1_2N-CEQ_anual_gamma5_pct","CEQ_anual_gamma5_pct - MinVar_Restringida_1_2N","-3.65697178405113","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Factor_Global_Regional-CAGR_neto_pct","CAGR_neto_pct - Factor_Global_Regional","4.37596795385411","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Factor_Global_Regional-vol_anual_pct","vol_anual_pct - Factor_Global_Regional","20.2132647585583","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Factor_Global_Regional-Sharpe_anual","Sharpe_anual - Factor_Global_Regional","0.313100073439059","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Factor_Global_Regional-p_JobsonKorkie_vs_1N","p_JobsonKorkie_vs_1N - Factor_Global_Regional","0.73648643966168","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Factor_Global_Regional-max_drawdown_pct","max_drawdown_pct - Factor_Global_Regional","-66.6194119012352","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Factor_Global_Regional-rotacion_anual_pct","rotacion_anual_pct - Factor_Global_Regional","75.7759784143649","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Factor_Global_Regional-CEQ_anual_gamma5_pct","CEQ_anual_gamma5_pct - Factor_Global_Regional","-3.8856271246416","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_pesos_moneda_local-CAGR_neto_pct","CAGR_neto_pct - MinVar_pesos_moneda_local","3.89924668105543","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_pesos_moneda_local-vol_anual_pct","vol_anual_pct - MinVar_pesos_moneda_local","20.4383272023865","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_pesos_moneda_local-Sharpe_anual","Sharpe_anual - MinVar_pesos_moneda_local","0.289326715799891","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_pesos_moneda_local-p_JobsonKorkie_vs_1N","p_JobsonKorkie_vs_1N - MinVar_pesos_moneda_local","0.553038013275996","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_pesos_moneda_local-max_drawdown_pct","max_drawdown_pct - MinVar_pesos_moneda_local","-56.9479963374972","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_pesos_moneda_local-rotacion_anual_pct","rotacion_anual_pct - MinVar_pesos_moneda_local","62.9956506457524","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-MinVar_pesos_moneda_local-CEQ_anual_gamma5_pct","CEQ_anual_gamma5_pct - MinVar_pesos_moneda_local","-4.52977638488527","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Equiponderada-CAGR_neto_pct","CAGR_neto_pct - Equiponderada","5.83896349562258","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Equiponderada-vol_anual_pct","vol_anual_pct - Equiponderada","24.0407702652699","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Equiponderada-Sharpe_anual","Sharpe_anual - Equiponderada","0.356691773100302","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Equiponderada-p_JobsonKorkie_vs_1N","p_JobsonKorkie_vs_1N - Equiponderada","1","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Equiponderada-max_drawdown_pct","max_drawdown_pct - Equiponderada","-62.6611004497328","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Equiponderada-rotacion_anual_pct","rotacion_anual_pct - Equiponderada","31.4516407997479","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-Equiponderada-CEQ_anual_gamma5_pct","CEQ_anual_gamma5_pct - Equiponderada","-5.87382090107098","T6","carteras_metricas.csv","analisis_fin443.R",2272
+"T6-cobertura-MinVar_movil_USD_sin_cubrir","Volatilidad anual - MinVar_movil_USD_sin_cubrir","20.1713878716404","T6","carteras_cobertura_cambiaria.csv","analisis_fin443.R",2272
+"T6-cobertura-CEQ5-MinVar_movil_USD_sin_cubrir","CEQ gamma=5 - MinVar_movil_USD_sin_cubrir","-2.5926067482165","T6","carteras_cobertura_cambiaria.csv","analisis_fin443.R",2272
+"T6-cobertura-MinVar_movil_cubierta_teorica","Volatilidad anual - MinVar_movil_cubierta_teorica","14.8080416683403","T6","carteras_cobertura_cambiaria.csv","analisis_fin443.R",2272
+"T6-cobertura-CEQ5-MinVar_movil_cubierta_teorica","CEQ gamma=5 - MinVar_movil_cubierta_teorica","1.19363651529007","T6","carteras_cobertura_cambiaria.csv","analisis_fin443.R",2272
+"T6-cobertura-Equiponderada_USD_sin_cubrir","Volatilidad anual - Equiponderada_USD_sin_cubrir","24.0407702652699","T6","carteras_cobertura_cambiaria.csv","analisis_fin443.R",2272
+"T6-cobertura-CEQ5-Equiponderada_USD_sin_cubrir","CEQ gamma=5 - Equiponderada_USD_sin_cubrir","-5.87382090107098","T6","carteras_cobertura_cambiaria.csv","analisis_fin443.R",2272
+"T1-LB-USD_bruto-Argentina","Ljung-Box(10) p-valor residuos z, USD_bruto Argentina","0.232707339283196","T1","parametros_y_diagnosticos.csv","analisis_fin443.R",2048
+"T1-LB-USD_bruto-Brasil","Ljung-Box(10) p-valor residuos z, USD_bruto Brasil","0.293358229444539","T1","parametros_y_diagnosticos.csv","analisis_fin443.R",2048
+"T1-LB-USD_bruto-Chile","Ljung-Box(10) p-valor residuos z, USD_bruto Chile","0.00000000250893716913225","T1","parametros_y_diagnosticos.csv","analisis_fin443.R",2048
+"T1-LB-USD_bruto-Mexico","Ljung-Box(10) p-valor residuos z, USD_bruto Mexico","0.00184867140663192","T1","parametros_y_diagnosticos.csv","analisis_fin443.R",2048
+"T1-LB-USD_bruto-Peru","Ljung-Box(10) p-valor residuos z, USD_bruto Peru","0","T1","parametros_y_diagnosticos.csv","analisis_fin443.R",2048
+"T1-LB-USD_ajustado-Argentina","Ljung-Box(10) p-valor residuos z, USD_ajustado Argentina","0.497005304151224","T1","parametros_y_diagnosticos.csv","analisis_fin443.R",2048
+"T1-LB-USD_ajustado-Brasil","Ljung-Box(10) p-valor residuos z, USD_ajustado Brasil","0.834475419463124","T1","parametros_y_diagnosticos.csv","analisis_fin443.R",2048
+"T1-LB-USD_ajustado-Chile","Ljung-Box(10) p-valor residuos z, USD_ajustado Chile","0.00326017889776842","T1","parametros_y_diagnosticos.csv","analisis_fin443.R",2048
+"T1-LB-USD_ajustado-Mexico","Ljung-Box(10) p-valor residuos z, USD_ajustado Mexico","0.058126811678722","T1","parametros_y_diagnosticos.csv","analisis_fin443.R",2048
+"T1-LB-USD_ajustado-Peru","Ljung-Box(10) p-valor residuos z, USD_ajustado Peru","0","T1","parametros_y_diagnosticos.csv","analisis_fin443.R",2048

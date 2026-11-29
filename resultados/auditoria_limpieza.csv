@@ -1,0 +1,2 @@
+"fuente","hoja","metodo_locf","modo_fechas","filas_brutas","fechas_invalidas_eliminadas","filas_desordenadas_corregidas","fechas_duplicadas_colapsadas","filas_iniciales_recortadas_pre_locf","filas_finales","total_na_imputados","mercados_detectados","tiene_columnas_tc","md5_base"
+"datos/base_unidas.csv","CSV/Tabla","niveles_y_locf","character_mixed",4565,0,0,0,0,4565,0,"Argentina, Brasil, Chile, Mexico, Peru",TRUE,"d56848c68975d185cb6497f54cf31942"
